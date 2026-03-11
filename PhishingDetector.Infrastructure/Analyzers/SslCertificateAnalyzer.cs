@@ -9,6 +9,12 @@ public class SslCertificateAnalyzer : IUrlAnalyzer
 
     public Task<AnalyzerResult> AnalyzeAsync(Uri url, CancellationToken cancellationToken = default)
     {
-        throw new NotImplementedException();
+        return Task.FromResult(new AnalyzerResult
+        {
+            AnalyzerName = Name,
+            RiskLevel = RiskLevel.Safe,
+            Score = 0,
+            Reason = "Not implemented yet"
+        });
     }
 }

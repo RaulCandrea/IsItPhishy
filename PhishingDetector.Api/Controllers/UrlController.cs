@@ -20,6 +20,10 @@ public class UrlController : ControllerBase
         [FromBody] UrlAnalysisRequest request,
         CancellationToken cancellationToken)
     {
-        throw new NotImplementedException();
+        if (!Uri.TryCreate(request.Url, UriKind.Absolute, out _))
+            return BadRequest("Invalid URL format.");
+
+        var result = await _detectionService.AnalyzeAsync(request.Url, cancellationToken);
+        return Ok(result);
     }
 }
