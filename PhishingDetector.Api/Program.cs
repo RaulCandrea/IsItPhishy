@@ -12,6 +12,7 @@ builder.Services.AddOpenApi();
 // Analyzers
 builder.Services.AddScoped<IUrlAnalyzer, UrlPatternAnalyzer>();
 builder.Services.AddScoped<IUrlAnalyzer, SslCertificateAnalyzer>();
+builder.Services.AddHttpClient();
 builder.Services.AddScoped<IUrlAnalyzer, DomainAgeAnalyzer>();
 builder.Services.AddScoped<IUrlAnalyzer, DomainReputationAnalyzer>();
 builder.Services.AddScoped<IUrlAnalyzer, BlacklistAnalyzer>();
